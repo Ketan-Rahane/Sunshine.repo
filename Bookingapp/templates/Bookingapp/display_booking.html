@@ -1,0 +1,137 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sunshine Resort - Booking Confirmation</title>
+    <link rel="stylesheet" href="{% static 'Bookingapp/css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'Bookingapp/css/display.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo">
+            <img src="{% static 'Bookingapp/images/logo.svg' %}" alt="Sunshine Resort Logo">
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'index' %}">Rooms</a></li>
+                <li><a href="{% url 'booking' %}">Booking</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <div class="booking-confirmation">
+            <div class="header">
+                <h1>Booking Confirmation</h1>
+                <div class="booking-id">Booking Reference: #{{ booking.id }}</div>
+                <div class="booking-status {{ booking.status }}">{{ booking.get_status_display }}</div>
+            </div>
+            
+            <div class="booking-details">
+                <div class="section">
+                    <h2>Guest Information</h2>
+                    <div class="detail-row">
+                        <div class="label">Name:</div>
+                        <div class="value">{{ booking.guest.name }}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="label">Email:</div>
+                        <div class="value">{{ booking.guest.email }}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="label">Phone:</div>
+                        <div class="value">{{ booking.guest.phone }}</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Room Details</h2>
+                    <div class="detail-row">
+                        <div class="label">Room Type:</div>
+                        <div class="value">{{ booking.room.get_room_type_display }}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="label">Room Number:</div>
+                        <div class="value">{{ booking.room.room_number }}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="label">Price per Night:</div>
+                        <div class="value">Rs{{ booking.room.price_per_night }}</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Stay Information</h2>
+                    <div class="detail-row">
+                        <div class="label">Check-in Date:</div>
+                        <div class="value">{{ booking.check_in_date }}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="label">Check-out Date:</div>
+                        <div class="value">{{ booking.check_out_date }}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="label">Number of Nights:</div>
+                        <div class="value">{{ nights }}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="label">Number of Guests:</div>
+                        <div class="value">{{ booking.number_of_guests }}</div>
+                    </div>
+                </div>
+                
+                {% if booking.special_requests %}
+                <div class="section">
+                    <h2>Special Requests</h2>
+                    <div class="special-requests">
+                        {{ booking.special_requests }}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <div class="section total">
+                    <div class="detail-row">
+                        <div class="label">Total Price:</div>
+                        <div class="value price">Rs{{ booking.total_price }}</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="booking-footer">
+                <p>Thank you for choosing Sunshine Resort. We look forward to welcoming you!</p>
+                <p>For any changes to your booking, please contact us at <strong>reservations@sunshineresort.com</strong> or call <strong>(555) 123-4567</strong>.</p>
+                <div class="actions">
+                    <a href="{% url 'home' %}" class="btn">Back to Home</a>
+                    <button onclick="window.print()" class="btn print-btn">Print Confirmation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="{% static 'Bookingapp/images/logo.svg' %}" alt="Sunshine Resort Logo">
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'index' %}">Rooms</a></li>
+                    <li><a href="{% url 'booking' %}">Booking</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>123 Beach Road, Paradise Island</p>
+                <p>Phone: (555) 123-4567</p>
+                <p>Email: info@sunshineresort.com</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Sunshine Resort. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
