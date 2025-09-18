@@ -122,6 +122,59 @@ def display_booking(request, booking_id):
     
     return render(request, 'Bookingapp/display_booking.html', context)
 
+def update_booking(request, booking_id):
+    booking = get_object_or_404(Booking, id=booking_id)
+    
+    if request.method == 'POST':
+        # Process the update form
+        check_in = request.POST.get('check-in')
+        check_out = request.POST.get('check-out')
+        guests_count = int(request.POST.get('guests'))
+        special_requests = request.POST.get('special-requests', '')
+        
+        # Update booking details
+        check_in_date = timezone.datetime.strptime(check_in, '%Y-%m-%d').date()
+        check_out_date = timezone.datetime.strptime(check_out, '%Y-%m-%d').date()
+        nights = (check_out_date - check_in_date).days
+        total_price = booking.room.price_per_night * nights
+        
+        booking.check_in_date = check_in_date
+        booking.check_out_date = check_out_date
+        booking.number_of_guests = guests_count
+        booking.special_requests = special_requests
+        booking.total_price = total_price
+        booking.save()
+        
+        messages.success(request, 'Booking updated successfully!')
+        return redirect('display_booking', booking_id=booking.id)
+    
+    context = {
+        'booking': booking
+    }
+    
+    return render(request, 'Bookingapp/update_booking.html', context)
+
+def delete_booking(request, booking_id):
+    booking = get_object_or_404(Booking, id=booking_id)
+    
+    if request.method == 'POST':
+        # Make the room available again
+        room = booking.room
+        room.is_available = True
+        room.save()
+        
+        # Delete the booking
+        booking.delete()
+        
+        messages.success(request, 'Booking cancelled successfully!')
+        return redirect('index')
+    
+    context = {
+        'booking': booking
+    }
+    
+    return render(request, 'Bookingapp/delete_booking.html', context)
+
 def guests_list(request):
     # Only allow staff members to view this page
     if not request.user.is_staff:

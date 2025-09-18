@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sunshine Resort - Cancel Booking</title>
+    <link rel="stylesheet" href="{% static 'Bookingapp/css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'Bookingapp/css/booking.css' %}">
+    <style>
+        .warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        .btn.danger {
+            background-color: #dc3545;
+        }
+        
+        .btn.danger:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo">
+            <img src="{% static 'Bookingapp/images/logo.svg' %}" alt="Sunshine Resort Logo">
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'index' %}">Rooms</a></li>
+                <li><a href="{% url 'booking' %}">Booking</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <h1>Cancel Booking</h1>
+        
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <div class="warning">
+            <h2>Are you sure you want to cancel this booking?</h2>
+            <p>This action cannot be undone. The room will be made available for other guests.</p>
+        </div>
+        
+        <div class="booking-details">
+            <h3>Booking Details</h3>
+            <table>
+                <tr>
+                    <th>Booking ID:</th>
+                    <td>{{ booking.id }}</td>
+                </tr>
+                <tr>
+                    <th>Guest:</th>
+                    <td>{{ booking.guest.name }}</td>
+                </tr>
+                <tr>
+                    <th>Room:</th>
+                    <td>{{ booking.room.get_room_type_display }} - {{ booking.room.room_number }}</td>
+                </tr>
+                <tr>
+                    <th>Check-in:</th>
+                    <td>{{ booking.check_in_date }}</td>
+                </tr>
+                <tr>
+                    <th>Check-out:</th>
+                    <td>{{ booking.check_out_date }}</td>
+                </tr>
+                <tr>
+                    <th>Total Price:</th>
+                    <td>Rs{{ booking.total_price }}</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="action-buttons">
+            <form action="{% url 'delete_booking' booking.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn danger">Confirm Cancellation</button>
+                <a href="{% url 'display_booking' booking.id %}" class="btn">Go Back</a>
+            </form>
+        </div>
+        
+        <div class="nav-links">
+            <a href="{% url 'display_booking' booking.id %}">Back to Booking Details</a> | 
+            <a href="{% url 'index' %}">View All Rooms</a>
+        </div>
+    </div>
+    
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="{% static 'Bookingapp/images/logo.svg' %}" alt="Sunshine Resort Logo">
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'index' %}">Rooms</a></li>
+                    <li><a href="{% url 'booking' %}">Booking</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>123 Beach Road, Paradise Island</p>
+                <p>Phone: (555) 123-4567</p>
+                <p>Email: info@sunshineresort.com</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Sunshine Resort. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

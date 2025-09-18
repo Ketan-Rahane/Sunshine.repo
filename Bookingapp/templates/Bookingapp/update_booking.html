@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sunshine Resort - Update Booking</title>
+    <link rel="stylesheet" href="{% static 'Bookingapp/css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'Bookingapp/css/booking.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo">
+            <img src="{% static 'Bookingapp/images/logo.svg' %}" alt="Sunshine Resort Logo">
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'index' %}">Rooms</a></li>
+                <li><a href="{% url 'booking' %}">Booking</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <h1>Update Your Booking</h1>
+        
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <div class="booking-form">
+            <h2>Booking #{{ booking.id }}</h2>
+            <form action="{% url 'update_booking' booking.id %}" method="post">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label>Room:</label>
+                    <p>{{ booking.room.get_room_type_display }} - {{ booking.room.room_number }}</p>
+                </div>
+                
+                <div class="form-group">
+                    <label>Guest:</label>
+                    <p>{{ booking.guest.name }}</p>
+                </div>
+                
+                <div class="date-inputs">
+                    <div class="form-group">
+                        <label for="check-in">Check-in Date</label>
+                        <input type="date" id="check-in" name="check-in" value="{{ booking.check_in_date|date:'Y-m-d' }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="check-out">Check-out Date</label>
+                        <input type="date" id="check-out" name="check-out" value="{{ booking.check_out_date|date:'Y-m-d' }}" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="guests">Number of Guests</label>
+                    <select id="guests" name="guests" required>
+                        <option value="1" {% if booking.number_of_guests == 1 %}selected{% endif %}>1 Guest</option>
+                        <option value="2" {% if booking.number_of_guests == 2 %}selected{% endif %}>2 Guests</option>
+                        <option value="3" {% if booking.number_of_guests == 3 %}selected{% endif %}>3 Guests</option>
+                        <option value="4" {% if booking.number_of_guests == 4 %}selected{% endif %}>4 Guests</option>
+                        <option value="5" {% if booking.number_of_guests >= 5 %}selected{% endif %}>5+ Guests</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="special-requests">Special Requests</label>
+                    <textarea id="special-requests" name="special-requests" rows="4">{{ booking.special_requests }}</textarea>
+                </div>
+                
+                <button type="submit" class="btn primary">Update Booking</button>
+                <a href="{% url 'display_booking' booking.id %}" class="btn">Cancel</a>
+            </form>
+        </div>
+        
+        <div class="nav-links">
+            <a href="{% url 'display_booking' booking.id %}">Back to Booking Details</a> | 
+            <a href="{% url 'index' %}">View All Rooms</a>
+        </div>
+    </div>
+    
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="{% static 'Bookingapp/images/logo.svg' %}" alt="Sunshine Resort Logo">
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'index' %}">Rooms</a></li>
+                    <li><a href="{% url 'booking' %}">Booking</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>123 Beach Road, Paradise Island</p>
+                <p>Phone: (555) 123-4567</p>
+                <p>Email: info@sunshineresort.com</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Sunshine Resort. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
